@@ -41,20 +41,34 @@ public class ExercicioFatorial {
                 long fatorial = 1; // Variável para armazenar o resultado do fatorial
                 //utilizado a variavel long para armazenar o resultado do fatorial, pois o fatorial de números maiores pode exceder o limite de um inteiro
                 int contador = numero;
+                String s = "";
+
+                lblFat.setText(numero + "!"); // Atualiza o texto do JLabel para mostrar o número selecionado e o símbolo de fatorial
 
                 // Calcula o fatorial usando um loop while
                 while(contador >= 1){
                     fatorial *= contador;
+
+                    lblResultado.setText(Integer.toString(contador)); // Atualiza o texto do JLabel para mostrar o valor atual do contador durante o cálculo do fatorial
+
+                    if(contador == 1){
+                        // Se o contador for igual a 1, adiciona apenas o número ao string s, caso contrário, adiciona o número seguido de " x " para representar a multiplicação no cálculo do fatorial.
+                        s += contador;
+                    } else if(contador>1){
+                        s += contador + " x ";
+                    }
                     contador --;
                     // O loop continua multiplicando o valor atual de fatorial pelo contador e decrementando o contador até que ele seja menor que 1, momento em que o fatorial estará calculado.
+
+                    lblResultado.setText(s + " = " + Long.toString(fatorial)); // Atualiza o texto do JLabel para mostrar a expressão do cálculo do fatorial e o resultado final
+
                 }
+
                 lblFatorial.setText(String.valueOf(fatorial)); // Atualiza o texto do JLabel para mostrar o resultado do fatorial
 
-                /*lblFat.setText(spnValor.getValue().toString());
-               // lblResultado =
                 painelResultado.setVisible(true); // Torna o painel de resultado visível para mostrar o resultado do fatorial
 
-                 */
+
                 frame.pack(); // Ajusta o tamanho do JFrame para acomodar o conteúdo atualizado
             }
         });
